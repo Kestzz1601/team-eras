@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TEAM ERAS — Elite Esports Organization</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- PARTICLES BACKGROUND -->
+    <div id="particles-container"></div>
+
+    <!-- ANIMATED GOLD LINES -->
+    <div class="gold-lines">
+      <div class="gold-line gl1"></div>
+      <div class="gold-line gl2"></div>
+      <div class="gold-line gl3"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-logo">
+        <div class="logo-text">
+          <span class="logo-team">TEAM</span>
+          <span class="logo-eras">ERAS</span>
+          <span class="logo-esport">ESPORT</span>
+        </div>
+        <div class="nav-logo-sep"></div>
+        <img src="logo.jpeg" alt="Team ERAS Logo" class="nav-logo-img" />
+      </div>
+      <div class="nav-links">
+        <a href="#home" class="nav-link active">HOME</a>
+        <a href="#divisions" class="nav-link">DIVISIONS</a>
+        <a href="#leaderboard" class="nav-link">LEADERBOARD</a>
+        <a href="#mvp" class="nav-link">MVP</a>
+        <a href="#recruit" class="nav-link">RECRUIT</a>
+      </div>
+      <button class="nav-recruit-btn" onclick="openRecruitModal('ERAS ESPORT')">
+        JOIN TEAM ERAS
+      </button>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="hero-badge-crown">♛</span>
+          OFFICIAL ESPORTS ORGANIZATION
+        </div>
+        <h1 class="hero-title">
+          <span class="title-team">TEAM</span>
+          <span class="title-eras">ERAS</span>
+        </h1>
+        <p class="hero-subtitle">
+          5 Elite Divisions · 40 Professional Players · One Legacy
+        </p>
+        <div class="hero-btns">
+          <button class="btn-gold" onclick="openRecruitModal('PHANTOM ERAS')">
+            JOIN TEAM ERAS <span>›</span>
+          </button>
+          <a href="#divisions" class="btn-outline"
+            >EXPLORE DIVISIONS <span>›</span></a
+          >
+        </div>
+      </div>
+      <div class="hero-emblem">
+        <div class="emblem-ring r1"></div>
+        <div class="emblem-ring r2"></div>
+        <div class="emblem-ring r3"></div>
+        <img src="logo.jpeg" alt="Team ERAS Emblem" class="hero-logo-img" />
+      </div>
+    </section>
+
+    <!-- HERO STATS BAR -->
+    <div class="hero-stats-bar">
+      <div class="hstat">
+        <span class="hstat-num" data-target="40">0</span>
+        <span class="hstat-label">PLAYERS</span>
+      </div>
+      <div class="hstat-sep"></div>
+      <div class="hstat">
+        <span class="hstat-num" data-target="5">0</span>
+        <span class="hstat-label">DIVISIONS</span>
+      </div>
+      <div class="hstat-sep"></div>
+      <div class="hstat">
+        <span class="hstat-num" data-target="312">0</span>
+        <span class="hstat-label">MATCHES WON</span>
+      </div>
+      <div class="hstat-sep"></div>
+      <div class="hstat">
+        <span class="hstat-num" data-target="78">0</span
+        ><span class="hstat-pct">%</span>
+        <span class="hstat-label">WIN RATE</span>
+      </div>
+    </div>
+
+    <!-- SEARCH & FILTER BAR -->
+    <section class="search-section">
+      <div class="search-container">
+        <div class="search-box">
+          <span class="search-icon">⚡</span>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search players, roles, divisions..."
+            onkeyup="filterPlayers()"
+          />
+        </div>
+        <div class="filter-group">
+          <select id="filterRole" onchange="filterPlayers()">
+            <option value="">All Roles</option>
+            <option value="Captain">Captain</option>
+            <option value="Jungler">Jungler</option>
+            <option value="Gold Lane">Gold Lane</option>
+            <option value="Mid Lane">Mid Lane</option>
+            <option value="EXP Lane">EXP Lane</option>
+            <option value="Roamer">Roamer</option>
+            <option value="Analyst">Analyst</option>
+            <option value="Substitute">Substitute</option>
+          </select>
+          <select id="filterDivision" onchange="filterPlayers()">
+            <option value="">All Divisions</option>
+            <option value="phantom">Phantom</option>
+            <option value="alpha">Alpha</option>
+            <option value="academy">Academy</option>
+            <option value="azors">Azors</option>
+            <option value="yoxa">Yoxa</option>
+          </select>
+          <select id="sortBy" onchange="filterPlayers()">
+            <option value="name">Sort: Name</option>
+            <option value="rank">Sort: Rank</option>
+            <option value="mvp">Sort: MVP</option>
+            <option value="winrate">Sort: Win Rate</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIVISIONS SECTION -->
+    <section id="divisions" class="divisions-section">
+      <div class="section-header">
+        <div class="section-badge">OFFICIAL DIVISIONS</div>
+        <h2 class="section-title">
+          TEAM ERAS <span class="gold">DIVISIONS</span>
+        </h2>
+        <div class="section-line"></div>
+      </div>
+
+      <!-- DIVISION TABS -->
+      <div class="division-tabs">
+        <button
+          class="dtab active"
+          onclick="showDivision('phantom', this)"
+          data-div="phantom"
+        >
+          ⚡ PHANTOM
+        </button>
+        <button
+          class="dtab"
+          onclick="showDivision('alpha', this)"
+          data-div="alpha"
+        >
+          🔥 ALPHA
+        </button>
+        <button
+          class="dtab"
+          onclick="showDivision('academy', this)"
+          data-div="academy"
+        >
+          🎓 ACADEMY
+        </button>
+        <button
+          class="dtab"
+          onclick="showDivision('azors', this)"
+          data-div="azors"
+        >
+          ⚔ AZORS
+        </button>
+        <button
+          class="dtab"
+          onclick="showDivision('yoxa', this)"
+          data-div="yoxa"
+        >
+          🌟 YOXA
+        </button>
+      </div>
+
+      <!-- PHANTOM ERAS -->
+      <div class="division-panel active" id="div-phantom">
+        <div
+          class="division-header"
+          style="--div-color: #ffd700; --div-glow: #ffd70066"
+        >
+          <div class="div-header-left">
+            <div class="div-emblem phantom-emblem">⚡</div>
+            <div class="div-info">
+              <h3 class="div-name">PHANTOM ERAS</h3>
+              <p class="div-tagline">
+                Elite Competitive Division · Main Tournament Roster
+              </p>
+              <div class="div-badges">
+                <span class="badge badge-gold">ELITE</span>
+                <span class="badge badge-silver">MAIN ROSTER</span>
+                <span class="badge badge-open">RECRUITING</span>
+              </div>
+            </div>
+          </div>
+          <div class="div-stats-row">
+            <div class="div-stat">
+              <span class="ds-val">8</span><span class="ds-label">Players</span>
+            </div>
+            <div class="div-stat">
+              <span class="ds-val">82%</span
+              ><span class="ds-label">Win Rate</span>
+            </div>
+            <div class="div-stat">
+              <span class="ds-val">142</span
+              ><span class="ds-label">Matches</span>
+            </div>
+            <div class="div-stat">
+              <span class="ds-val">24</span><span class="ds-label">Titles</span>
+            </div>
+          </div>
+          <button
+            class="btn-join-div"
+            onclick="openRecruitModal('PHANTOM ERAS')"
+          >
+            Join Phantom Eras
+          </button>
+        </div>
+        <div class="division-desc">
+          <p>
+            🏆 The crown jewel of Team ERAS. PHANTOM ERAS is our premier
+            competitive roster, forged from elite players who dominate regional
+            and national tournaments. Premium gold glow effects represent their
+            unparalleled prestige and tournament dominance.
+          </p>
+        </div>
+        <div class="players-grid" id="players-phantom"></div>
+      </div>
+
+      <!-- ALPHA ERAS -->
+      <div class="division-panel" id="div-alpha">
+        <div
+          class="division-header"
+          style="--div-color: #ff6b35; --div-glow: #ff6b3566"
+        >
+          <div class="div-header-left">
+            <div class="div-emblem alpha-emblem">🔥</div>
+            <div class="div-info">
+              <h3 class="div-name">ALPHA ERAS</h3>
+              <p class="div-tagline">
+                Secondary Competitive Roster · Fast Tournament Specialists
+              </p>
+              <div class="div-badges">
+                <span class="badge badge-orange">COMPETITIVE</span>
+                <span class="badge badge-silver">FAST META</span>
+                <span class="badge badge-open">RECRUITING</span>
+              </div>
+            </div>
+          </div>
+          <div class="div-stats-row">
+            <div class="div-stat">
+              <span class="ds-val">8</span><span class="ds-label">Players</span>
+            </div>
+            <div class="div-stat">
+              <span class="ds-val">76%</span
+              ><span class="ds-label">Win Rate</span>
+            </div>
+            <div class="div-stat">
+              <span class="ds-val">118</span
+              ><span class="ds-label">Matches</span>
+            </div>
+            <div class="div-stat">
+              <span class="ds-val">16</span><span class="ds-label">Titles</span>
+            </div>
+          </div>
+          <button class="btn-join-div" onclick="openRecruitModal('ALPHA ERAS')">
+            Join Alpha Eras
+          </button>
+        </div>
+        <div class="division-desc">
+          <p>
+            🔥 ALPHA ERAS — built for speed and aggression. As our secondary
+            competitive roster, they specialize in rapid tournament formats and
+            fast-meta gameplay. Known for their explosive early-game dominance
+            and adaptable strategies.
+          </p>
+        </div>
+        <div class="players-grid" id="players-alpha"></div>
+      </div>
+
+      <!-- ACADEMY ERAS -->
+      <div class="division-panel" id="div-academy">
+        <div
+          class="division-header"
+          style="--div-color: #00d4ff; --div-glow: #00d4ff66"
+        >
+          <div class="div-header-left">
+            <div class="div-emblem academy-emblem">🎓</div>
+            <div class="div-info">
+              <h3 class="div-name">ACADEMY ERAS</h3>
+              <p class="div-tagline">
+                Young Talent Development · Recruitment & Training Division
+              </p>
+              <div class="div-badges">
+                <span class="badge badge-blue">DEVELOPMENT</span>
+                <span class="badge badge-silver">TRAINING</span>
+                <span class="badge badge-open">OPEN RECRUIT</span>
+              </div>
+            </div>
+          </div>
+          <div class="div-stats-row">
+            <div class="div-stat">
+              <span class="ds-val">8</span><span class="ds-label">Players</span>
+            </div>
+            <div class="div-stat">
+              <span class="ds-val">69%</span
+              ><span class="ds-label">Win Rate</span>
+            </div>
+            <div class="div-stat">
+              <span class="ds-val">89</span
+              ><span class="ds-label">Matches</span>
+            </div>
+            <div class="div-stat">
+              <span class="ds-val">8</span><span class="ds-label">Titles</span>
+            </div>
+          </div>
+          <button
+            class="btn-join-div"
+            onclick="openRecruitModal('ACADEMY ERAS')"
+          >
+            Join Academy Eras
+          </button>
+        </div>
+        <div class="division-desc">
+          <p>
+            🎓 ACADEMY ERAS is where legends are born. We recruit promising
+            young talents and mold them into future tournament champions. This
+            division is the training ground for tomorrow's PHANTOM and ALPHA
+            rosters.
+          </p>
+        </div>
+        <div class="players-grid" id="players-academy"></div>
+      </div>
+
+      <!-- AZORS ERAS -->
+      <div class="division-panel" id="div-azors">
+        <div
+          class="division-header"
+          style="--div-color: #9b59b6; --div-glow: #9b59b666"
+        >
+          <div class="div-header-left">
+            <div class="div-emblem azors-emblem">⚔</div>
+            <div class="div-info">
+              <h3 class="div-name">AZORS ERAS</h3>
+              <p class="div-tagline">
+                Community Competitive Division · Active Scrim Division
+              </p>
+              <div class="div-badges">
+                <span class="badge badge-purple">COMMUNITY</span>
+                <span class="badge badge-silver">SCRIM ACTIVE</span>
+                <span class="badge badge-open">RECRUITING</span>
+              </div>
+            </div>
+          </div>
+          <div class="div-stats-row">
+            <div class="div-stat">
+              <span class="ds-val">8</span><span class="ds-label">Players</span>
+            </div>
+            <div class="div-stat">
+              <span class="ds-val">73%</span
+              ><span class="ds-label">Win Rate</span>
+            </div>
+            <div class="div-stat">
+              <span class="ds-val">201</span
+              ><span class="ds-label">Matches</span>
+            </div>
+            <div class="div-stat">
+              <span class="ds-val">11</span><span class="ds-label">Titles</span>
+            </div>
+          </div>
+          <button class="btn-join-div" onclick="openRecruitModal('AZORS ERAS')">
+            Join Azors Eras
+          </button>
+        </div>
+        <div class="division-desc">
+          <p>
+            ⚔ AZORS ERAS thrives in the competitive community scene. With the
+            most active scrim schedule in Team ERAS, they battle daily to
+            sharpen their skills and represent the organization in community
+            tournaments.
+          </p>
+        </div>
+        <div class="players-grid" id="players-azors"></div>
+      </div>
+
+      <!-- YOXA ERAS -->
+      <div class="division-panel" id="div-yoxa">
+        <div
+          class="division-header"
+          style="--div-color: #00ff88; --div-glow: #00ff8866"
+        >
+          <div class="div-header-left">
+            <div class="div-emblem yoxa-emblem">🌟</div>
+            <div class="div-info">
+              <h3 class="div-name">YOXA ERAS</h3>
+              <p class="div-tagline">
+                Experimental Division · Creative Aggressive Playstyle
+              </p>
+              <div class="div-badges">
+                <span class="badge badge-green">RISING STARS</span>
+                <span class="badge badge-silver">EXPERIMENTAL</span>
+                <span class="badge badge-open">RECRUITING</span>
+              </div>
+            </div>
+          </div>
+          <div class="div-stats-row">
+            <div class="div-stat">
+              <span class="ds-val">8</span><span class="ds-label">Players</span>
+            </div>
+            <div class="div-stat">
+              <span class="ds-val">71%</span
+              ><span class="ds-label">Win Rate</span>
+            </div>
+            <div class="div-stat">
+              <span class="ds-val">97</span
+              ><span class="ds-label">Matches</span>
+            </div>
+            <div class="div-stat">
+              <span class="ds-val">9</span><span class="ds-label">Titles</span>
+            </div>
+          </div>
+          <button class="btn-join-div" onclick="openRecruitModal('YOXA ERAS')">
+            Join Yoxa Eras
+          </button>
+        </div>
+        <div class="division-desc">
+          <p>
+            🌟 YOXA ERAS is the future. This experimental division nurtures
+            rising stars with unconventional, creative aggressive playstyles
+            that push the boundaries of competitive meta. Expect the unexpected
+            from YOXA.
+          </p>
+        </div>
+        <div class="players-grid" id="players-yoxa"></div>
+      </div>
+    </section>
+
+    <!-- LEADERBOARD SECTION -->
+    <section id="leaderboard" class="leaderboard-section">
+      <div class="section-header">
+        <div class="section-badge">RANKINGS</div>
+        <h2 class="section-title">
+          DIVISION <span class="gold">LEADERBOARD</span>
+        </h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="leaderboard-table-wrap">
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th>RANK</th>
+              <th>DIVISION</th>
+              <th>MATCHES</th>
+              <th>WIN RATE</th>
+              <th>MVP TITLES</th>
+              <th>POINTS</th>
+              <th>STATUS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="rank-1">
+              <td><span class="rank-badge r1">🥇 #1</span></td>
+              <td><span class="div-tag phantom-tag">⚡ PHANTOM ERAS</span></td>
+              <td>142</td>
+              <td><span class="winrate high">82%</span></td>
+              <td>24</td>
+              <td><strong class="gold">9,840</strong></td>
+              <td><span class="status-badge active">ACTIVE</span></td>
+            </tr>
+            <tr class="rank-2">
+              <td><span class="rank-badge r2">🥈 #2</span></td>
+              <td><span class="div-tag alpha-tag">🔥 ALPHA ERAS</span></td>
+              <td>118</td>
+              <td><span class="winrate high">76%</span></td>
+              <td>16</td>
+              <td><strong class="gold">7,260</strong></td>
+              <td><span class="status-badge active">ACTIVE</span></td>
+            </tr>
+            <tr class="rank-3">
+              <td><span class="rank-badge r3">🥉 #3</span></td>
+              <td><span class="div-tag azors-tag">⚔ AZORS ERAS</span></td>
+              <td>201</td>
+              <td><span class="winrate mid">73%</span></td>
+              <td>11</td>
+              <td><strong class="gold">6,480</strong></td>
+              <td><span class="status-badge active">ACTIVE</span></td>
+            </tr>
+            <tr>
+              <td><span class="rank-badge">#4</span></td>
+              <td><span class="div-tag yoxa-tag">🌟 YOXA ERAS</span></td>
+              <td>97</td>
+              <td><span class="winrate mid">71%</span></td>
+              <td>9</td>
+              <td><strong class="gold">4,920</strong></td>
+              <td><span class="status-badge active">ACTIVE</span></td>
+            </tr>
+            <tr>
+              <td><span class="rank-badge">#5</span></td>
+              <td><span class="div-tag academy-tag">🎓 ACADEMY ERAS</span></td>
+              <td>89</td>
+              <td><span class="winrate mid">69%</span></td>
+              <td>8</td>
+              <td><strong class="gold">4,120</strong></td>
+              <td><span class="status-badge training">TRAINING</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MVP SHOWCASE -->
+    <section id="mvp" class="mvp-section">
+      <div class="section-header">
+        <div class="section-badge">HALL OF FAME</div>
+        <h2 class="section-title">MVP <span class="gold">SHOWCASE</span></h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="mvp-carousel" id="mvpCarousel"></div>
+    </section>
+
+    <!-- RECRUIT SECTION -->
+    <section id="recruit" class="recruit-section">
+      <div class="recruit-content">
+        <div class="recruit-text">
+          <div class="section-badge">JOIN THE LEGACY</div>
+          <h2 class="recruit-title">
+            READY TO JOIN<br /><span class="gold">TEAM ERAS?</span>
+          </h2>
+          <p class="recruit-desc">
+            We're looking for talented players across all divisions. Whether
+            you're an elite competitor or a rising star, there's a place for you
+            in Team ERAS.
+          </p>
+          <div class="recruit-roles">
+            <span class="role-pill">Captain</span>
+            <span class="role-pill">Jungler</span>
+            <span class="role-pill">Gold Lane</span>
+            <span class="role-pill">Mid Lane</span>
+            <span class="role-pill">EXP Lane</span>
+            <span class="role-pill">Roamer</span>
+            <span class="role-pill">Analyst</span>
+            <span class="role-pill">Substitute</span>
+          </div>
+        </div>
+        <div class="recruit-btns">
+          <button
+            class="btn-gold big"
+            onclick="openRecruitModal('PHANTOM ERAS')"
+          >
+            ⚡ Join Phantom Eras
+          </button>
+          <button
+            class="btn-gold big alpha-gold"
+            onclick="openRecruitModal('ALPHA ERAS')"
+          >
+            🔥 Join Alpha Eras
+          </button>
+          <button
+            class="btn-gold big blue-gold"
+            onclick="openRecruitModal('ACADEMY ERAS')"
+          >
+            🎓 Join Academy Eras
+          </button>
+          <button
+            class="btn-gold big purple-gold"
+            onclick="openRecruitModal('AZORS ERAS')"
+          >
+            ⚔ Join Azors Eras
+          </button>
+          <button
+            class="btn-gold big green-gold"
+            onclick="openRecruitModal('YOXA ERAS')"
+          >
+            🌟 Join Yoxa Eras
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-logo">
+        <img src="logo.jpeg" alt="Team ERAS" class="footer-logo-img" />
+        <div class="logo-text">
+          <span class="logo-team">TEAM</span>
+          <span class="logo-eras">ERAS</span>
+          <span class="logo-esport">ESPORT</span>
+        </div>
+      </div>
+      <p class="footer-tagline">Elite · Competitive · Legendary</p>
+      <div class="footer-divs">
+        <span>⚡ Phantom</span>
+        <span>🔥 Alpha</span>
+        <span>🎓 Academy</span>
+        <span>⚔ Azors</span>
+        <span>🌟 Yoxa</span>
+      </div>
+      <p class="footer-copy">
+        © 2024 Team ERAS Esports Organization. All Rights Reserved.
+      </p>
+    </footer>
+
+    <!-- WHATSAPP RECRUIT MODAL -->
+    <div
+      class="modal-overlay"
+      id="recruitModal"
+      onclick="closeRecruitModal(event)"
+    >
+      <div class="modal-box">
+        <button class="modal-close" onclick="closeRecruitModal()">✕</button>
+        <div class="modal-header">
+          <div class="modal-emblem">⚔</div>
+          <h3 class="modal-title">
+            JOIN <span class="gold" id="modalDivName">PHANTOM ERAS</span>
+          </h3>
+          <p class="modal-sub">Team ERAS Recruitment Portal</p>
+        </div>
+        <div class="modal-body">
+          <div class="recruit-info">
+            <div class="ri-item">
+              <span class="ri-icon">📋</span>
+              <div>
+                <strong>Available Roles</strong>
+                <p id="modalRoles">—</p>
+              </div>
+            </div>
+            <div class="ri-item">
+              <span class="ri-icon">📊</span>
+              <div>
+                <strong>Minimum Rank</strong>
+                <p id="modalMinRank">Immortal 100+</p>
+              </div>
+            </div>
+            <div class="ri-item">
+              <span class="ri-icon">🎮</span>
+              <div>
+                <strong>Game</strong>
+                <p>Mobile Legends: Bang Bang</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="wa-number-box">
+            <span class="wa-icon">📱</span>
+            <div>
+              <p class="wa-label">WhatsApp Admin</p>
+              <p class="wa-num" id="modalWaNum">083897805131</p>
+            </div>
+            <button class="btn-copy" onclick="copyNumber()">Copy</button>
+          </div>
+
+          <div class="modal-message-box">
+            <label>Auto Message:</label>
+            <textarea id="modalMessage" readonly></textarea>
+          </div>
+
+          <div class="modal-actions">
+            <a id="waDirectBtn" href="#" target="_blank" class="btn-whatsapp">
+              <span>💬</span> Open WhatsApp
+            </a>
+            <button class="btn-outline-modal" onclick="copyMessage()">
+              📋 Copy Message
+            </button>
+          </div>
+
+          <div class="qr-section">
+            <p class="qr-label">Scan QR untuk buka WhatsApp</p>
+            <div id="qrCodeContainer" class="qr-container"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLAYER MODAL -->
+    <div
+      class="modal-overlay"
+      id="playerModal"
+      onclick="closePlayerModal(event)"
+    >
+      <div class="modal-box player-modal-box">
+        <button class="modal-close" onclick="closePlayerModal()">✕</button>
+        <div id="playerModalContent"></div>
+      </div>
+    </div>
+
+    <!-- ADMIN LOGIN MODAL -->
+    <div class="modal-overlay" id="adminLoginModal">
+      <div class="modal-box admin-login-box">
+        <button class="modal-close" onclick="closeAdminLogin()">✕</button>
+        <div class="modal-header">
+          <div class="modal-emblem">🔐</div>
+          <h3 class="modal-title">ADMIN <span class="gold">LOGIN</span></h3>
+          <p class="modal-sub">Team ERAS Admin Panel</p>
+        </div>
+        <div style="margin-top: 24px">
+          <label
+            style="
+              font-size: 11px;
+              letter-spacing: 2px;
+              color: var(--text-muted);
+              text-transform: uppercase;
+              display: block;
+              margin-bottom: 8px;
+            "
+            >Password</label
+          >
+          <input
+            type="password"
+            id="adminPasswordInput"
+            placeholder="Masukkan password admin..."
+            style="
+              width: 100%;
+              background: var(--black-surface);
+              border: 1px solid #ffd70033;
+              border-radius: 6px;
+              color: var(--text-primary);
+              font-family: var(--font-mono);
+              font-size: 14px;
+              padding: 12px 16px;
+              outline: none;
+            "
+          />
+          <div
+            id="adminLoginError"
+            style="
+              display: none;
+              color: #ff4444;
+              font-size: 12px;
+              margin-top: 8px;
+              letter-spacing: 1px;
+            "
+          >
+            Password salah. Coba lagi.
+          </div>
+          <button
+            onclick="submitAdminLogin()"
+            style="
+              width: 100%;
+              margin-top: 16px;
+              padding: 13px;
+              background: linear-gradient(135deg, var(--gold), #b8860b);
+              color: #000;
+              border: none;
+              border-radius: 6px;
+              font-family: var(--font-mono);
+              font-size: 12px;
+              font-weight: 700;
+              letter-spacing: 2px;
+              cursor: pointer;
+              text-transform: uppercase;
+            "
+          >
+            MASUK
+          </button>
+        </div>
+        <p
+          style="
+            text-align: center;
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-top: 16px;
+            letter-spacing: 1px;
+          "
+        >
+          Klik logo footer 5× untuk membuka panel ini
+        </p>
+      </div>
+    </div>
+
+    <!-- ADMIN PANEL MODAL -->
+    <div class="modal-overlay" id="adminPanelModal">
+      <div class="modal-box admin-panel-box">
+        <button class="modal-close" onclick="closeAdminPanel()">✕</button>
+        <div class="modal-header">
+          <div class="modal-emblem">⚙️</div>
+          <h3 class="modal-title">ADMIN <span class="gold">PANEL</span></h3>
+          <p class="modal-sub">Edit Available Roles per Divisi</p>
+        </div>
+        <div id="adminPanelContent" style="margin-top: 20px"></div>
+        <div style="display: flex; gap: 12px; margin-top: 24px">
+          <button
+            onclick="saveAdminRoles()"
+            style="
+              flex: 1;
+              padding: 13px;
+              background: linear-gradient(135deg, var(--gold), #b8860b);
+              color: #000;
+              border: none;
+              border-radius: 6px;
+              font-family: var(--font-mono);
+              font-size: 12px;
+              font-weight: 700;
+              letter-spacing: 2px;
+              cursor: pointer;
+              text-transform: uppercase;
+            "
+          >
+            💾 SIMPAN
+          </button>
+          <button
+            onclick="resetAdminRoles()"
+            style="
+              padding: 13px 20px;
+              background: transparent;
+              color: #ff6666;
+              border: 1px solid #ff444433;
+              border-radius: 6px;
+              font-family: var(--font-mono);
+              font-size: 11px;
+              font-weight: 700;
+              cursor: pointer;
+              text-transform: uppercase;
+            "
+          >
+            🔄 RESET
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="adminToast" class="admin-toast"></div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
