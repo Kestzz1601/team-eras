@@ -5,14 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TEAM ERAS — Elite Esports Organization</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <!-- PARTICLES BACKGROUND -->
+    <!-- CUSTOM CURSOR -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- BACKGROUND LAYERS -->
     <div id="particles-container"></div>
+    <div class="hex-bg"></div>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
 
     <!-- ANIMATED GOLD LINES -->
     <div class="gold-lines">
@@ -46,6 +53,12 @@
 
     <!-- HERO SECTION -->
     <section id="home" class="hero">
+      <!-- Corner decorations -->
+      <div class="hero-corner-tl"></div>
+      <div class="hero-corner-br"></div>
+      <!-- Large BG text -->
+      <div class="hero-bg-text">ERAS</div>
+
       <div class="hero-content">
         <div class="hero-badge">
           <span class="hero-badge-crown">♛</span>
@@ -55,6 +68,17 @@
           <span class="title-team">TEAM</span>
           <span class="title-eras">ERAS</span>
         </h1>
+        <div class="hero-divider">
+          <div class="hero-divider-line"></div>
+          <div class="hero-divider-diamond"></div>
+          <div
+            class="hero-divider-line"
+            style="
+              background: linear-gradient(90deg, transparent, var(--gold-dim));
+              transform: scaleX(-1);
+            "
+          ></div>
+        </div>
         <p class="hero-subtitle">
           5 Elite Divisions · 40 Professional Players · One Legacy
         </p>
@@ -67,10 +91,16 @@
           >
         </div>
       </div>
+
       <div class="hero-emblem">
         <div class="emblem-ring r1"></div>
         <div class="emblem-ring r2"></div>
         <div class="emblem-ring r3"></div>
+        <!-- Hex decorations -->
+        <span class="emblem-hex">⬡</span>
+        <span class="emblem-hex">⬡</span>
+        <span class="emblem-hex">⬡</span>
+        <span class="emblem-hex">⬡</span>
         <img src="logo.jpeg" alt="Team ERAS Emblem" class="hero-logo-img" />
       </div>
     </section>
@@ -143,7 +173,7 @@
 
     <!-- DIVISIONS SECTION -->
     <section id="divisions" class="divisions-section">
-      <div class="section-header">
+      <div class="section-header reveal-target">
         <div class="section-badge">OFFICIAL DIVISIONS</div>
         <h2 class="section-title">
           TEAM ERAS <span class="gold">DIVISIONS</span>
@@ -152,7 +182,7 @@
       </div>
 
       <!-- DIVISION TABS -->
-      <div class="division-tabs">
+      <div class="division-tabs reveal-target">
         <button
           class="dtab active"
           onclick="showDivision('phantom', this)"
@@ -194,7 +224,7 @@
       <div class="division-panel active" id="div-phantom">
         <div
           class="division-header"
-          style="--div-color: #ffd700; --div-glow: #ffd70066"
+          style="--div-color: #ffd700; --div-glow: #ffd70040"
         >
           <div class="div-header-left">
             <div class="div-emblem phantom-emblem">⚡</div>
@@ -237,8 +267,8 @@
           <p>
             🏆 The crown jewel of Team ERAS. PHANTOM ERAS is our premier
             competitive roster, forged from elite players who dominate regional
-            and national tournaments. Premium gold glow effects represent their
-            unparalleled prestige and tournament dominance.
+            and national tournaments. Gold glow represents their unparalleled
+            prestige and tournament dominance.
           </p>
         </div>
         <div class="players-grid" id="players-phantom"></div>
@@ -248,7 +278,7 @@
       <div class="division-panel" id="div-alpha">
         <div
           class="division-header"
-          style="--div-color: #ff6b35; --div-glow: #ff6b3566"
+          style="--div-color: #ff6b35; --div-glow: #ff6b3540"
         >
           <div class="div-header-left">
             <div class="div-emblem alpha-emblem">🔥</div>
@@ -280,7 +310,11 @@
               <span class="ds-val">16</span><span class="ds-label">Titles</span>
             </div>
           </div>
-          <button class="btn-join-div" onclick="openRecruitModal('ALPHA ERAS')">
+          <button
+            class="btn-join-div"
+            style="background: #ff6b35"
+            onclick="openRecruitModal('ALPHA ERAS')"
+          >
             Join Alpha Eras
           </button>
         </div>
@@ -299,7 +333,7 @@
       <div class="division-panel" id="div-academy">
         <div
           class="division-header"
-          style="--div-color: #00d4ff; --div-glow: #00d4ff66"
+          style="--div-color: #00d4ff; --div-glow: #00d4ff40"
         >
           <div class="div-header-left">
             <div class="div-emblem academy-emblem">🎓</div>
@@ -333,6 +367,7 @@
           </div>
           <button
             class="btn-join-div"
+            style="background: #00d4ff; color: #000"
             onclick="openRecruitModal('ACADEMY ERAS')"
           >
             Join Academy Eras
@@ -353,7 +388,7 @@
       <div class="division-panel" id="div-azors">
         <div
           class="division-header"
-          style="--div-color: #9b59b6; --div-glow: #9b59b666"
+          style="--div-color: #9b59b6; --div-glow: #9b59b640"
         >
           <div class="div-header-left">
             <div class="div-emblem azors-emblem">⚔</div>
@@ -385,7 +420,11 @@
               <span class="ds-val">11</span><span class="ds-label">Titles</span>
             </div>
           </div>
-          <button class="btn-join-div" onclick="openRecruitModal('AZORS ERAS')">
+          <button
+            class="btn-join-div"
+            style="background: #9b59b6"
+            onclick="openRecruitModal('AZORS ERAS')"
+          >
             Join Azors Eras
           </button>
         </div>
@@ -404,7 +443,7 @@
       <div class="division-panel" id="div-yoxa">
         <div
           class="division-header"
-          style="--div-color: #00ff88; --div-glow: #00ff8866"
+          style="--div-color: #00ff88; --div-glow: #00ff8840"
         >
           <div class="div-header-left">
             <div class="div-emblem yoxa-emblem">🌟</div>
@@ -436,7 +475,11 @@
               <span class="ds-val">9</span><span class="ds-label">Titles</span>
             </div>
           </div>
-          <button class="btn-join-div" onclick="openRecruitModal('YOXA ERAS')">
+          <button
+            class="btn-join-div"
+            style="background: #00ff88; color: #000"
+            onclick="openRecruitModal('YOXA ERAS')"
+          >
             Join Yoxa Eras
           </button>
         </div>
@@ -454,14 +497,14 @@
 
     <!-- LEADERBOARD SECTION -->
     <section id="leaderboard" class="leaderboard-section">
-      <div class="section-header">
+      <div class="section-header reveal-target">
         <div class="section-badge">RANKINGS</div>
         <h2 class="section-title">
           DIVISION <span class="gold">LEADERBOARD</span>
         </h2>
         <div class="section-line"></div>
       </div>
-      <div class="leaderboard-table-wrap">
+      <div class="leaderboard-table-wrap reveal-target">
         <table class="leaderboard-table">
           <thead>
             <tr>
@@ -527,18 +570,18 @@
 
     <!-- MVP SHOWCASE -->
     <section id="mvp" class="mvp-section">
-      <div class="section-header">
+      <div class="section-header reveal-target">
         <div class="section-badge">HALL OF FAME</div>
         <h2 class="section-title">MVP <span class="gold">SHOWCASE</span></h2>
         <div class="section-line"></div>
       </div>
-      <div class="mvp-carousel" id="mvpCarousel"></div>
+      <div class="mvp-carousel reveal-target" id="mvpCarousel"></div>
     </section>
 
     <!-- RECRUIT SECTION -->
     <section id="recruit" class="recruit-section">
       <div class="recruit-content">
-        <div class="recruit-text">
+        <div class="recruit-text reveal-target">
           <div class="section-badge">JOIN THE LEGACY</div>
           <h2 class="recruit-title">
             READY TO JOIN<br /><span class="gold">TEAM ERAS?</span>
@@ -559,7 +602,7 @@
             <span class="role-pill">Substitute</span>
           </div>
         </div>
-        <div class="recruit-btns">
+        <div class="recruit-btns reveal-target">
           <button
             class="btn-gold big"
             onclick="openRecruitModal('PHANTOM ERAS')"
@@ -656,7 +699,6 @@
               </div>
             </div>
           </div>
-
           <div class="wa-number-box">
             <span class="wa-icon">📱</span>
             <div>
@@ -665,12 +707,10 @@
             </div>
             <button class="btn-copy" onclick="copyNumber()">Copy</button>
           </div>
-
           <div class="modal-message-box">
             <label>Auto Message:</label>
             <textarea id="modalMessage" readonly></textarea>
           </div>
-
           <div class="modal-actions">
             <a id="waDirectBtn" href="#" target="_blank" class="btn-whatsapp">
               <span>💬</span> Open WhatsApp
@@ -679,7 +719,6 @@
               📋 Copy Message
             </button>
           </div>
-
           <div class="qr-section">
             <p class="qr-label">Scan QR untuk buka WhatsApp</p>
             <div id="qrCodeContainer" class="qr-container"></div>
@@ -712,8 +751,9 @@
         <div style="margin-top: 24px">
           <label
             style="
-              font-size: 11px;
-              letter-spacing: 2px;
+              font-family: var(--font-mono);
+              font-size: 9px;
+              letter-spacing: 3px;
               color: var(--text-muted);
               text-transform: uppercase;
               display: block;
@@ -742,7 +782,8 @@
             style="
               display: none;
               color: #ff4444;
-              font-size: 12px;
+              font-family: var(--font-mono);
+              font-size: 11px;
               margin-top: 8px;
               letter-spacing: 1px;
             "
@@ -758,7 +799,7 @@
               background: linear-gradient(135deg, var(--gold), #b8860b);
               color: #000;
               border: none;
-              border-radius: 6px;
+              border-radius: 4px;
               font-family: var(--font-mono);
               font-size: 12px;
               font-weight: 700;
@@ -777,6 +818,7 @@
             color: var(--text-muted);
             margin-top: 16px;
             letter-spacing: 1px;
+            font-family: var(--font-mono);
           "
         >
           Klik logo footer 5× untuk membuka panel ini
@@ -803,7 +845,7 @@
               background: linear-gradient(135deg, var(--gold), #b8860b);
               color: #000;
               border: none;
-              border-radius: 6px;
+              border-radius: 4px;
               font-family: var(--font-mono);
               font-size: 12px;
               font-weight: 700;
@@ -821,7 +863,7 @@
               background: transparent;
               color: #ff6666;
               border: 1px solid #ff444433;
-              border-radius: 6px;
+              border-radius: 4px;
               font-family: var(--font-mono);
               font-size: 11px;
               font-weight: 700;
